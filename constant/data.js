@@ -69,6 +69,13 @@ export const menuItems = [
     link: '/categories'
   },
   {
+    title: "Newsfeed",
+    icon: "heroicons-outline:newspaper",
+    isOpen: true,
+    isHide: true,
+    link: '/newsfeeds'
+  },
+  {
     title: "Coin Management",
     icon: "heroicons-outline:currency-dollar",
     isOpen: true,
