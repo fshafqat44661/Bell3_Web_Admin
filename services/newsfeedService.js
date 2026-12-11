@@ -50,7 +50,8 @@ export async function updateNewsfeed(id, formData) {
 }
 
 export async function deleteNewsfeed(id) {
-  return apiFetch(`newsfeeds/${id}`, {
+  // Same admin prefix as create/update — public newsfeeds/{id} has no DELETE route
+  return apiFetch(`admin/newsfeeds/${id}`, {
     method: "DELETE",
   });
 }
