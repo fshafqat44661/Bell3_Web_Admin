@@ -50,7 +50,7 @@ export async function updateNewsfeed(id, formData) {
 }
 
 export async function deleteNewsfeed(id) {
-  return apiFetch(`admin/newsfeeds/${id}`, {
+  return apiFetch(`newsfeeds/${id}`, {
     method: "DELETE",
   });
 }
