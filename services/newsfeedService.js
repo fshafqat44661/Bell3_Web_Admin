@@ -1,6 +1,8 @@
 import { apiFetch, apiFetchForm } from "@/configs/api";
 
 function unwrapList(res) {
+  // Laravel paginator: { data: { current_page, data: [...] } }
+  if (Array.isArray(res?.data?.data)) return res.data.data;
   if (Array.isArray(res?.data)) return res.data;
   if (Array.isArray(res?.newsfeeds)) return res.newsfeeds;
   if (Array.isArray(res)) return res;
@@ -8,9 +10,16 @@ function unwrapList(res) {
 }
 
 function unwrapOne(res) {
-  if (res?.data && !Array.isArray(res.data)) return res.data;
+  // Prefer a single feed object; skip paginator shells
+  if (res?.data && !Array.isArray(res.data) && res.data.id != null) {
+    return res.data;
+  }
+  if (res?.data?.data && !Array.isArray(res.data.data) && res.data.data.id != null) {
+    return res.data.data;
+  }
   if (res?.newsfeed) return res.newsfeed;
-  return res || null;
+  if (res?.id != null) return res;
+  return null;
 }
 
 export async function getNewsfeeds() {
